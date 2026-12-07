@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Artify AI Creative Studio: convierte tus ideas en diseños.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Artify — AI Creative Studio</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">A</span><span>artify<span class="brand-ai">.ai</span></span></a>
+      <div class="side-label">ESPACIO DE TRABAJO</div>
+      <button class="nav-item active" data-view="create"><span>✦</span> Crear diseño</button>
+      <button class="nav-item" data-view="projects"><span>▦</span> Mis proyectos</button>
+      <button class="nav-item" data-view="inspiration"><span>◈</span> Inspiración</button>
+      <div class="sidebar-bottom"><div class="avatar">E</div><div><b>Mi espacio</b><small>Plan gratuito</small></div><span class="dots">•••</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" aria-label="Artify">✦ Artify</button>
+        <div class="crumb">Estudio creativo <span>/</span> <b id="crumb-current">Crear diseño</b></div>
+        <div class="top-actions"><button class="icon-btn" aria-label="Notificaciones">♧</button><div class="avatar small">E</div></div>
+      </header>
+      <section class="view active" id="create-view">
+        <div class="hero">
+          <div class="eyebrow"><span class="spark">✦</span> TU IMAGINACIÓN, SIN LÍMITES</div>
+          <h1>¿Qué vamos a<br><em>crear hoy?</em></h1>
+          <p>Describe tu idea y conviértela en algo extraordinario.</p>
+        </div>
+        <div class="creator-card">
+          <label for="prompt">Describe lo que quieres crear</label>
+          <textarea id="prompt" rows="3" placeholder="Ej. Un diseño deportivo para un Mitsubishi Eclipse 1996, estilo futurista, tonos violeta y negro..."></textarea>
+          <div class="creator-tools">
+            <div class="tool-group"><button class="chip active" data-style="Realista">Realista</button><button class="chip" data-style="Artístico">Artístico</button><button class="chip" data-style="Minimalista">Minimalista</button></div>
+            <button class="primary-btn" id="generate">✦ Generar diseño <span>→</span></button>
+          </div>
+        </div>
+        <div class="section-head"><div><h2>Empieza con una idea</h2><p>Explora categorías para inspirarte</p></div><a href="#" id="see-all">Ver todas</a></div>
+        <div class="category-grid">
+          <button class="category-card car" data-prompt="Diseño de personalización automotriz"><span>🚘</span><b>Automotriz</b><small>Estilos y vinilos</small></button>
+          <button class="category-card logo" data-prompt="Logotipo moderno y memorable para una marca"><span>✳</span><b>Logotipos</b><small>Identidad de marca</small></button>
+          <button class="category-card poster" data-prompt="Póster editorial creativo con composición impactante"><span>▧</span><b>Pósteres</b><small>Arte y publicidad</small></button>
+          <button class="category-card fashion" data-prompt="Diseño de ropa urbana streetwear"><span>♢</span><b>Moda</b><small>Ropa y accesorios</small></button>
+        </div>
+        <div class="notice"><span>✦</span><div><b>Tu estudio creativo está listo</b><p>La interfaz ya funciona. Para generar imágenes reales, conecta un proveedor de IA mediante una API segura en el servidor.</p></div></div>
+      </section>
+      <section class="view" id="projects-view">
+        <div class="page-heading"><div class="eyebrow">TU GALERÍA</div><h1>Mis proyectos</h1><p>Tus ideas guardadas aparecerán aquí.</p></div>
+        <div class="empty-state"><div class="empty-icon">▧</div><h2>Aún no hay proyectos</h2><p>Cuando guardes tus creaciones, las encontrarás en este espacio.</p><button class="primary-btn" data-goto="create">Crear mi primer diseño →</button></div>
+      </section>
+      <section class="view" id="inspiration-view">
+        <div class="page-heading"><div class="eyebrow">DESCUBRE</div><h1>Inspiración</h1><p>Un buen diseño comienza con una idea.</p></div>
+        <div class="inspiration-grid"><div class="inspire-card one"><span>01 / FUTURO</span><b>Formas que<br>rompen reglas</b></div><div class="inspire-card two"><span>02 / COLOR</span><b>Contrastes<br>atrevidos</b></div><div class="inspire-card three"><span>03 / ESTILO</span><b>Menos, pero<br>mejor</b></div></div>
+      </section>
+      <footer>ARTIFY AI CREATIVE STUDIO <span>Hecho para imaginar.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

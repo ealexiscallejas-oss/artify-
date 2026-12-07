@@ -1,0 +1,10 @@
+{
+  "name": "Artify AI Creative Studio",
+  "short_name": "Artify",
+  "description": "Tu estudio creativo con inteligencia artificial",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "icons": []
+}
