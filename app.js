@@ -18,12 +18,47 @@ document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
 }));
 const toast=document.getElementById("toast");
 function notify(message){toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),3200)}
-document.getElementById("generate").addEventListener("click",()=>{
-  const prompt=document.getElementById("prompt").value.trim();
-  if(!prompt){notify("Escribe una idea para comenzar.");return;}
-  const style=document.querySelector(".chip.active")?.dataset.style||"Realista";
-  notify("Interfaz lista. Para generar imágenes reales falta conectar una API de IA segura. Estilo: "+style+".");
-});
-document.getElementById("see-all").addEventListener("click",e=>{e.preventDefault();showView("inspiration")});
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 
+document.getElementById("generate").addEventListener("click", async () => {
+  const prompt = document.getElementById("prompt").value.trim();
+
+  if (!prompt) {
+    notify("Escribe una idea para comenzar.");
+    return;
+  }
+
+  const style = document.querySelector(".chip.active")?.dataset.style || "Realista";
+
+  notify("Generando tu imagen...");
+
+  try {
+    const response = await fetch(
+      "https://artify-api-7nx0.onrender.com/api/generate",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: prompt + ". Estilo: " + style
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Error al generar");
+    }
+
+    const img = document.getElementById("generated-image");
+    img.src = data.image;
+    img.style.display = "block";
+
+    notify("¡Imagen generada correctamente!");
+
+  } catch (error) {
+    console.error(error);
+    notify("No se pudo generar la imagen: " + error.message);
+  }
+});
